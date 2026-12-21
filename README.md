@@ -1,6 +1,6 @@
 # inetbox2mqtt-wec
 
-Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licence), based on release 2.6.5. Release number of this fork: **2.6.5-wec2**.
+Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licence), based on release 2.6.5. Release number of this fork: **2.6.5-wec3**.
 
 ## Changes in this fork
 
@@ -10,6 +10,7 @@ Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licen
 | **Fix WiFi scan:** the auth-mode list was indexed with `authmode-1` and had only 5 entries; any WPA3 or WPA2/WPA3 network in range raised `IndexError`. | `lib/connect.py` |
 | **Status page** refreshes itself every 30 s instead of jumping back to the main menu. | `lib/web_os.py` |
 | **Alternative WiFi network:** optional fields *Alternative SSID* / *Alternative Wifi passcode* in the credential form. Before connecting, the port scans; if the primary SSID is not in range but the alternative one is, it connects to the alternative. The active network is logged (`Wifi connected: … (SSID: …)`) and shown on the status page as `sta_wlan`. Hidden SSIDs are not detected by the scan. | `lib/connect.py` |
+| **No passwords in the serial log:** the web server printed every POST body, i.e. all credentials in plain text, when the form was stored. Now only in debug mode. `update_repo()` also installs `lib/nanoweb.py`. | `lib/nanoweb.py`, `src/update.py` |
 | **Credential form** shows the stored values; empty password fields keep the stored password. The status page shows passwords as `***` instead of plain text. | `lib/gen_html.py`, `lib/web_os.py` |
 | **Pin map for ESP32-S3** (`hw=ESP32S3` in `args.dat`). LIN UART and LEDs as `ESP32`; DuoControl and SpiritLevel pins moved to existing GPIOs (untested). | `src/tools.py` |
 | **OTA update and bootloader** fetch from this repository; `update_repo()` also installs `lib/crypto_keys.py`. | `src/main.py`, `src/update.py`, `src/cred.py`, `bootloader/main.py`, `src/release.py` |

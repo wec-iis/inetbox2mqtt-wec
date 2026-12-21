@@ -1,1 +1,1 @@
-rel_no = "2.6.5-wec2"
+rel_no = "2.6.5-wec3"

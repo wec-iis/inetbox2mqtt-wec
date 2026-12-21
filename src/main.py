@@ -13,7 +13,7 @@ from args import Args
 UPDATE = "update.py"
 
 appname = "inetbox2mqtt"
-rel_no = "2.6.5-wec2"
+rel_no = "2.6.5-wec3"
 
 
 #sleep to give some boards time to initialize, for example Rpi Pico W

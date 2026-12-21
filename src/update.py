@@ -53,6 +53,7 @@ def update_repo():
         ["/src/", "main1.py", "/"],
         ["/lib/", "connect.py", "/lib"],
         ["/lib/", "crypto_keys.py", "/lib"],
+        ["/lib/", "nanoweb.py", "/lib"],
         ["/src/", "update.py", "/"],
         ]
 

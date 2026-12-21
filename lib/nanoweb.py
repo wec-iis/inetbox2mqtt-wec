@@ -171,7 +171,7 @@ class Nanoweb:
                 if request.method == 'POST' and request.headers['Content-Type'] == 'application/x-www-form-urlencoded':
                         b = int(request.headers['Content-Length'])
                         a = await request.read(b)
-                        print(a)
+                        if self.debug: print(a)
                         a = a.decode('ascii').split("&")
                         if self.debug: print("POST-Section: args: ", a)
                         request.args = {}
