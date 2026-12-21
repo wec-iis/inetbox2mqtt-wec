@@ -297,13 +297,13 @@ class Connect():
     
     def scan_html(self): # use the bootstrap-css-definitions
         a = self.scan()
-        authmodes = ['Open','WEP', 'WPA-PSK', 'WPA2-PSK4', 'WPA/WPA2-PSK']
+        authmodes = ['Open','WEP','WPA-PSK','WPA2-PSK','WPA/WPA2-PSK','WPA2-Ent','WPA3-PSK','WPA2/WPA3-PSK']
         tmp = ""
         tmp += "<div class='center'> <table class='table' cellpadding='5' cellspacing='5'><thead class='thead-light'>"
         tmp += "<tr><th>SSID</th><th>Auth</th><th>Channel</th><th>RSSIS</th><th>BSSID</th></tr></thead><tbody> \n"
         for (ssid, bssid, channel, RSSI, authmode, hidden) in a:
             tmp += "<tr><td><b>{:s}".format(ssid) + "</b></td>"
-            tmp += "<td>{} {}".format(authmodes[authmode-1], hidden) + "</td>"
+            tmp += "<td>{} {}".format((authmodes[authmode] if authmode < len(authmodes) else authmode), hidden) + "</td>"
             tmp += "<td>{}".format(channel) + "</td>"
             tmp += "<td>{}".format(RSSI) + "</td>"
             tmp += "<td>{:02x}:{:02x}:{:02x}:{:02x}:{:02x}:{:02x}".format(*bssid) + "</td></tr> \n"
