@@ -1,6 +1,6 @@
 # inetbox2mqtt-wec
 
-Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licence), based on release 2.6.5. Release number of this fork: **2.6.5-wec3**.
+Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licence), based on release 2.6.5. Release number of this fork: **2.6.5-wec4**.
 
 ## Changes in this fork
 
