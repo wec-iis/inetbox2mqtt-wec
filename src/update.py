@@ -32,7 +32,7 @@ def update_repo():
     #sleep to give some boards time to initialize, for example Rpi Pico W
 
     # bootloader for the whole suite
-    tree = "github:mc0110/inetbox2mqtt"
+    tree = "github:wec-iis/inetbox2mqtt-wec"
 
     env = [
         ["/src/", "args.py", "/"],
@@ -52,6 +52,7 @@ def update_repo():
         ["/src/", "main.py", "/"],
         ["/src/", "main1.py", "/"],
         ["/lib/", "connect.py", "/lib"],
+        ["/lib/", "crypto_keys.py", "/lib"],
         ["/src/", "update.py", "/"],
         ]
 
@@ -77,7 +78,7 @@ def read_repo_rel():
     import mip
     import time
     try:
-        mip.install("github:mc0110/inetbox2mqtt/src/release.py", target = "/")
+        mip.install("github:wec-iis/inetbox2mqtt-wec/src/release.py", target = "/")
     except:
         import machine
         machine.reset()
