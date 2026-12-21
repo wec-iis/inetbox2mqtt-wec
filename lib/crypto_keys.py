@@ -83,7 +83,7 @@ class fn_crypto():
         with open(fn, "rb") as f:
             s = self.fn_read_decrypt(f)
             while s != "":
-                if s.find(key) > -1:
+                if s.startswith(key + ":"):
                     f.close()
                     return str(s[s.find(":")+1:], 'utf-8')
                 s = self.fn_read_decrypt(f)
