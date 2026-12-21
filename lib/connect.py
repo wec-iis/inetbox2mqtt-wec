@@ -453,6 +453,22 @@ class Connect():
             self.sta_if.active(False)
             self.sta_if = None
             return 0
+        # Auto-select: if the SSID of credentials.dat is not in range but the
+        # SSID of credentials.bak is, swap both files (e.g. home WiFi <-> camper router)
+        try:
+            if self.creds_bak():
+                seen = [x[0] for x in self.sta_if.scan()]
+                if cred["SSID"].encode() not in seen:
+                    a = self.cred_fn.split(".")
+                    alt = crypt().get_decrypt_key(a[0] + ".bak", "SSID")
+                    if alt != "" and alt.encode() in seen:
+                        self.log.info("SSID " + cred["SSID"] + " not in range, switching to " + alt)
+                        self.swap_creds()
+                        cred = self.read_json_creds()
+                        self.dhcp = (cred["STATIC"] != "1") or (cred["IP"] == "")
+                        self.fixIP = cred["IP"] if not(self.dhcp) else None
+        except Exception as e:
+            self.log.info("SSID auto-select failed: " + str(e))
         c = crypt()
         ssid     = cred["SSID"] 
         wifipw  = cred["WIFIPW"] 
