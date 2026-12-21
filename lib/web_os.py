@@ -100,8 +100,8 @@ async def status(r):
     global repo_update
     gh.refresh_connect_state()
     await r.write("HTTP/1.1 200 OK\r\n\r\n")
-    await send_file(r, gh.handleStatus("Device status", "/", "Back",("30","/")))
-#    await r.write(gh.handleStatus("Device status", "/", "Back",("30","/")))
+    await send_file(r, gh.handleStatus("Device status", "/", "Back",("30","/s")))
+#    await r.write(gh.handleStatus("Device status", "/", "Back",("30","/s")))
 
 @naw.route('/loop')    
 async def loop(r):
