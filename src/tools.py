@@ -42,6 +42,31 @@ PIN_MAPS = {
     },
     
     
+    # ESP32-S3: GPIO22-25 do not exist, GPIO26-32 are SPI flash/PSRAM,
+    # GPIO33-37 are used by octal PSRAM (N8R8/N16R8), GPIO19/20 are USB.
+    # LIN UART and status LEDs are the same as "ESP32". DuoControl and
+    # SpiritLevel pins are moved to free GPIOs (untested).
+    "ESP32S3":
+    {
+    "logic": "esp32",
+    "mqtt_led": 4,
+    "lin_led": 15,
+    "lan": 0,
+    "mdc" : 0,
+    "mdio": 0,
+    "ref_clk": 0,
+    "lin_uart": 2,
+    "lin_rx": 16,
+    "lin_tx": 17,
+    "dc_green_pin": [1, 18, 1],
+    "dc_red_pin": [1, 5, 1],
+    "dc_i_pin": [0, 6, 1],
+    "dc_ii_pin": [0, 7, 1],
+    "sl_i2c": 1,
+    "sl_sda": 8,
+    "sl_scl": 9,
+    },
+
     "PEKAWAY":
     {
     "logic": "esp32",
