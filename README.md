@@ -1,3 +1,40 @@
+# inetbox2mqtt-wec
+
+Fork of [mc0110/inetbox2mqtt](https://github.com/mc0110/inetbox2mqtt) (MIT licence), based on release 2.6.5. Release number of this fork: **2.6.5-wec1**.
+
+## Changes in this fork
+
+| Change | Files |
+|---|---|
+| **Fix credential lookup:** `get_decrypt_key()` searched the key anywhere in the entry, so the lookup of `IP` matched `WIFIPW` and returned the WiFi password as static IP. With "Static IP" enabled the port crashed in `set_sta()` and the password appeared in the log as `fixedIP`. | `lib/crypto_keys.py`, `src/crypto_keys.py` |
+| **Fix WiFi scan:** the auth-mode list was indexed with `authmode-1` and had only 5 entries; any WPA3 or WPA2/WPA3 network in range raised `IndexError`. | `lib/connect.py` |
+| **Status page** refreshes itself every 30 s instead of jumping back to the main menu. | `lib/web_os.py` |
+| **Automatic switch between two WiFi networks:** before connecting, the port scans; if the SSID of `credentials.dat` is not in range but the SSID of `credentials.bak` is, both files are swapped. Hidden SSIDs are not detected. | `lib/connect.py` |
+| **Pin map for ESP32-S3** (`hw=ESP32S3` in `args.dat`). LIN UART and LEDs as `ESP32`; DuoControl and SpiritLevel pins moved to existing GPIOs (untested). | `src/tools.py` |
+| **OTA update and bootloader** fetch from this repository; `update_repo()` also installs `lib/crypto_keys.py`. | `src/main.py`, `src/update.py`, `src/cred.py`, `bootloader/main.py`, `src/release.py` |
+
+### Two WiFi networks (home / travel router)
+
+In OS mode, under *Credentials*: first store the travel router, then the home WiFi. Storing moves the previous `credentials.dat` to `credentials.bak`. Result: `credentials.dat` = home, `credentials.bak` = travel router. The MQTT broker must be reachable in both networks (e.g. by host name such as `venus.local`).
+
+### Move an existing installation to this fork
+
+From the REPL, with WiFi connected:
+
+```python
+import mip
+mip.install("github:wec-iis/inetbox2mqtt-wec/bootloader/main.py", target="/")
+import main
+```
+
+The bootloader downloads all files and reboots. Credentials and `args.dat` are kept. After that, "Update Repo" in the web frontend and the MQTT command `ota_update` use this repository.
+
+The precompiled `.bin` files in `bin/` are the unchanged upstream images and do not contain these changes.
+
+---
+
+*Original README:*
+
 
 # inetbox2mqtt
 ## Control your TRUMA heater and/or Aventa aircon over a MQTT broker
