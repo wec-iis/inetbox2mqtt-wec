@@ -41,6 +41,7 @@ class Connect():
     config = None
     fixIP = None
     dhcp = True
+    active_ssid = ""
     hostname = ""
     scanliste = []
     platform = ""
@@ -72,6 +73,8 @@ class Connect():
             self.cred_fn = self.CRED_FN
             
         if not(self.CRED_JSON in os.listdir("/")):
+            self.gen_cred_json()
+        elif not("SSID2" in self.read_cred_json()):
             self.gen_cred_json()
 
         self.platform = str(sys.platform)
@@ -156,6 +159,8 @@ class Connect():
         j = {
          "SSID": ["text", "SSID:", "1"],
          "WIFIPW": ["password", "Wifi passcode:", "2"],
+         "SSID2": ["text", "Alternative SSID (optional):", "2a"],
+         "WIFIPW2": ["password", "Alternative Wifi passcode:", "2b"],
          "MQTT": ["text", "Broker name/IP:", "3"],
          "PORT": ["text", "Broker port (1883):", "4"],
          "UN": ["text", "Broker User:", "5"],
@@ -254,6 +259,7 @@ class Connect():
             r["ap_state"] = "off"
         if self.sta_if != None:
             r["sta_state"] = "on"
+            r["sta_wlan"] = self.active_ssid
             r.update(get_ap(self.sta_if,"sta_"))
         else:
             r["sta_state"] = "off"    
@@ -456,6 +462,19 @@ class Connect():
         c = crypt()
         ssid     = cred["SSID"] 
         wifipw  = cred["WIFIPW"] 
+        # alternative network: used if the primary SSID is not in range
+        # but the alternative one is (e.g. home WiFi <-> travel router)
+        ssid2 = cred.get("SSID2", "")
+        if ssid2 not in ("", "0"):
+            try:
+                seen = [x[0] for x in self.sta_if.scan()]
+                if (ssid.encode() not in seen) and (ssid2.encode() in seen):
+                    self.log.info("SSID " + ssid + " not in range, using alternative SSID " + ssid2)
+                    ssid = ssid2
+                    wifipw = cred.get("WIFIPW2", "")
+            except Exception as e:
+                self.log.info("Wifi scan for alternative SSID failed: " + str(e))
+        self.active_ssid = ssid
         self.hostname  = cred["HOSTNAME"]
         self.log.debug('Connecting with credentials to network...')
         self.sta_if.active(False)
@@ -502,7 +521,7 @@ class Connect():
         
         self.log.debug("STA connection connected successful")
         self.log.debug(f"Mac: {self.sta_if.config('mac')}")      # get the interface's MAC address
-        self.log.info("Wifi connected: " + str(self.sta_if.ifconfig()[0]))
+        self.log.info("Wifi connected: " + str(self.sta_if.ifconfig()[0]) + " (SSID: " + self.active_ssid + ")")
         # self.p.set_led("mqtt_led", 1)
         self.log.debug(self.get_state())
         self.con_if = self.sta_if

@@ -201,6 +201,12 @@ async def cp(r):
             json[i] = "1"
         else:
             json[i] = unquote(r.args[i])
+    # empty password fields keep the stored password
+    if gh.connect.creds():
+        old = gh.connect.read_json_creds()
+        for i in gh.JSON.keys():
+            if gh.JSON[i][0] == "password" and json.get(i, "") in ("", "0") and old.get(i, "") not in ("", "0"):
+                json[i] = old[i]
     gh.connect.store_creds(json)
     await r.write("HTTP/1.1 200 OK\r\n\r\n")
     await r.write(gh.handleMessage("Credentials are written", "/", "Back",("5","/")))

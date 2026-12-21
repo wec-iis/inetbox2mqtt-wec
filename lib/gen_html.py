@@ -44,6 +44,8 @@ class Gen_Html():
             # take results from cred-file {key: value}    
             a = self.connect.read_creds(json)
             for key, val in a.items():
+                if self.JSON.get(key, ["", ""])[0] == "password":
+                    val = "***" if val not in ("", "0") else ""
                 self.CONNECT_STATE["cred_" + key] = val
         
 
@@ -282,13 +284,32 @@ class Gen_Html():
         
         f.write("<p><form action='/cp' method='POST'> \n")
 
+        # current values: text fields and checkboxes are prefilled,
+        # password fields stay empty and keep their stored value if left empty
+        cur = {}
+        if self.connect.creds():
+            cur = self.connect.read_json_creds()
+        def esc(v):
+            o = ""
+            for ch in v:
+                if ch in "<>&'\"" or ord(ch) > 126:
+                    o += "&#" + str(ord(ch)) + ";"
+                else:
+                    o += ch
+            return o
         # json-format: key,[type, entryname, order]
         entries = sorted(json_form.items(), key=lambda x:x[1][2])
         for e in entries:
+            v = cur.get(e[0], "")
             if e[1][0] == "checkbox":
-                f.write("<label for='" + e[0] + "'>" + e[1][1] + "</label> <input type='" + e[1][0] + "' name='" + e[0] +"' placeholder='" + e[0] + "' value='True'><br><br> \n")
-            else:    
-                f.write("<label for='" + e[0] + "'>" + e[1][1] + "</label> <input type='" + e[1][0] + "' name='" + e[0] +"' placeholder='" + e[0] + "' value=''> <br><br> \n")
+                chk = " checked" if v == "1" else ""
+                f.write("<label for='" + e[0] + "'>" + e[1][1] + "</label> <input type='" + e[1][0] + "' name='" + e[0] +"' placeholder='" + e[0] + "' value='True'" + chk + "><br><br> \n")
+            elif e[1][0] == "password":
+                ph = "(unchanged)" if v not in ("", "0") else e[0]
+                f.write("<label for='" + e[0] + "'>" + e[1][1] + "</label> <input type='" + e[1][0] + "' name='" + e[0] +"' placeholder='" + ph + "' value=''> <br><br> \n")
+            else:
+                if v == "0": v = ""
+                f.write("<label for='" + e[0] + "'>" + e[1][1] + "</label> <input type='" + e[1][0] + "' name='" + e[0] +"' placeholder='" + e[0] + "' value='" + esc(v) + "'> <br><br> \n")
         f.write("<input type='submit' class='button' name='SUBMIT' value='Store Creds'></form>")
         f.write("</p>")    
         f.write(self.handleFooter())
